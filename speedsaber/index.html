@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SPEED SABER</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="SPEED SABER">
+<meta name="application-name" content="SPEED SABER">
+<meta name="theme-color" content="#470e75">
+<style>
+  html,body{height:100%;margin:0;background:#470e75;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
+  img{width:96px;height:96px;border-radius:22%}
+  a.b{display:inline-block;background:#ffd400;color:#470e75;font-weight:700;padding:12px 22px;border-radius:12px;text-decoration:none}
+  .s{font-size:14px;opacity:.9;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="w">
+  <img src="icons/icon-192.png" alt="Logo">
+  <div id="t">Membuka Portal Kejohanan SPEED SABER…</div>
+  <div id="p" class="s" style="display:none">
+    Untuk pasang di skrin utama:<br>
+    iPhone: tekan <b>Share</b> &rarr; <b>Add to Home Screen</b><br>
+    Android: menu <b>&#8942;</b> &rarr; <b>Add to Home screen</b>
+  </div>
+  <a id="l" class="b" href="https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbzNDEe-IWAS47dh0SXYH4VSuseJpYMal4zz42oAPzi2XbzZxA5ThnNiyf0S5c_cPrUGBA/exec">Buka Portal</a>
+</div>
+<script>
+  var url = document.getElementById('l').href;
+  if (location.search.indexOf('pasang') !== -1) {
+    document.getElementById('t').textContent = 'Halaman pemasangan';
+    document.getElementById('p').style.display = 'block';
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  } else {
+    location.replace(url);
+  }
+</script>
+</body>
+</html>
