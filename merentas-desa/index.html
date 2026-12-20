@@ -3,27 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Portal Merentas Desa</title>
+<title>MD SPDSBR</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Merentas Desa">
-<meta name="application-name" content="Merentas Desa">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MD SPDSBR">
+<meta name="application-name" content="MD SPDSBR">
 <meta name="theme-color" content="#2a0a5e">
 <style>
   html,body{height:100%;margin:0;background:#2a0a5e;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
   .w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
   img{width:96px;height:96px;border-radius:22%}
-  a{color:#ffd400}
+  a.b{display:inline-block;background:#ffd400;color:#2a0a5e;font-weight:700;padding:12px 22px;border-radius:12px;text-decoration:none}
+  .s{font-size:14px;opacity:.9;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="w">
   <img src="icons/icon-192.png" alt="Logo">
-  <div>Membuka Portal Merentas Desa…</div>
-  <a id="l" href="https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbyAc2K1nZUXZu8wtkoWc854nUCguJoFk_EycOLIFLNmiiZoaqfp32RhVIt09y0Vc_OF/exec">Tekan di sini jika tidak terbuka</a>
+  <div id="t">Membuka Portal Merentas Desa…</div>
+  <div id="p" class="s" style="display:none">
+    Untuk pasang di skrin utama:<br>
+    iPhone: tekan <b>Share</b> &rarr; <b>Add to Home Screen</b><br>
+    Android: menu <b>&#8942;</b> &rarr; <b>Add to Home screen</b>
+  </div>
+  <a id="l" class="b" href="https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbyAc2K1nZUXZu8wtkoWc854nUCguJoFk_EycOLIFLNmiiZoaqfp32RhVIt09y0Vc_OF/exec">Buka Portal</a>
 </div>
 <script>
-  location.replace(document.getElementById('l').href);
+  var url = document.getElementById('l').href;
+  if (location.search.indexOf('pasang') !== -1) {
+    document.getElementById('t').textContent = 'Halaman pemasangan';
+    document.getElementById('p').style.display = 'block';
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  } else {
+    location.replace(url);
+  }
 </script>
 </body>
 </html>
